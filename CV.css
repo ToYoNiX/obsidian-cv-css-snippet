@@ -1,0 +1,84 @@
+/* =========================
+   CV VARIABLES
+   ========================= */
+:root {
+  --cv-font-family: "Times New Roman", Times, serif;
+  --cv-font-size-body: 11pt;
+  --cv-font-size-heading: 13pt;
+
+  --cv-text-color: #222222;
+  --cv-heading-color: #000000;
+
+  --cv-line-height: 1.25;
+  --cv-paragraph-spacing: 0.4em;
+  --cv-heading-spacing-top: 1em;
+  --cv-heading-spacing-bottom: 0.3em;
+}
+
+/* =========================
+   CV BASE STYLES
+   ========================= */
+.cv {
+  font-family: var(--cv-font-family);
+  font-size: var(--cv-font-size-body);
+  color: var(--cv-text-color);
+  line-height: var(--cv-line-height);
+}
+
+/* Paragraphs */
+.cv p {
+  margin: 0 0 var(--cv-paragraph-spacing) 0;
+  text-align: justify;
+}
+
+/* =========================
+   HEADINGS
+   ========================= */
+.cv h1,
+.cv h2,
+.cv h3,
+.cv h4,
+.cv h5,
+.cv h6 {
+  font-family: var(--cv-font-family);
+  color: var(--cv-heading-color);
+  font-weight: bold;
+  margin-top: var(--cv-heading-spacing-top);
+  margin-bottom: var(--cv-heading-spacing-bottom);
+}
+
+/* Optional: slightly larger main sections */
+.cv h1,
+.cv h2 {
+  text-align: center;
+  font-size: var(--cv-font-size-heading);
+}
+
+/* =========================
+   LISTS (common in CVs)
+   ========================= */
+.cv ul,
+.cv ol {
+  text-align: center;
+  margin: 0 0 var(--cv-paragraph-spacing) 1.2em;
+  padding: 0;
+}
+
+.cv li {
+  margin-bottom: 0.2em;
+}
+
+/* =========================
+   STRONG / EMPHASIS
+   ========================= */
+.cv strong {
+  font-weight: bold;
+}
+
+/* =========================
+   LINKS (keep ATS-safe)
+   ========================= */
+.cv a {
+  color: #2a6f9e;
+  text-decoration: none;
+}
