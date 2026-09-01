@@ -1,13 +1,26 @@
-/* =========================
-   CV VARIABLES
-   ========================= */
-:root {
+/*------------------------------------------------------------------------------
+                          CV — export-accurate page
+
+  Reading view is the deliverable: a white A4-width page that matches the
+  exported PDF exactly, because Obsidian's PDF export *is* reading view.
+  Editing view deliberately keeps the dark theme (so it doesn't blind you) and
+  keeps headings left-aligned, so live-preview stays comfortable to write in.
+
+  Apply with `cssclasses: [cv]`.
+------------------------------------------------------------------------------*/
+
+.cv {
   --cv-font-family: "Times New Roman", Times, serif;
   --cv-font-size-body: 11pt;
-  --cv-font-size-heading: 13pt;
+  --cv-font-size-h1: 20pt;
+  --cv-font-size-h2: 13pt;
+  --cv-font-size-h3: 11.5pt;
 
-  --cv-text-color: #222222;
-  --cv-heading-color: #000000;
+  --cv-paper: #ffffff;
+  --cv-ink: #222222;
+  --cv-ink-heading: #000000;
+  --cv-rule: #999999;
+  --cv-link: #2a6f9e;
 
   --cv-line-height: 1.25;
   --cv-paragraph-spacing: 0.4em;
@@ -15,70 +28,260 @@
   --cv-heading-spacing-bottom: 0.3em;
 }
 
-/* =========================
-   CV BASE STYLES
-   ========================= */
-.cv {
+/* =========================================================================
+   READING VIEW + PDF EXPORT — the white page
+   Both containers are listed: Obsidian uses `.markdown-reading-view` in the
+   app and `.markdown-preview-view` in the export renderer.
+   ========================================================================= */
+:is(.cv .markdown-reading-view,
+    .cv .markdown-preview-view,
+    .markdown-preview-view.cv) {
+  color-scheme: light;
+
+  /* Take the surface away from the dark theme entirely. */
+  --background-primary: var(--cv-paper);
+  --background-primary-alt: var(--cv-paper);
+  --background-secondary: var(--cv-paper);
+  --text-normal: var(--cv-ink);
+  --text-muted: var(--cv-ink);
+  --text-faint: var(--cv-ink);
+  --text-accent: var(--cv-link);
+  --link-color: var(--cv-link);
+  --link-external-color: var(--cv-link);
+  --hr-color: var(--cv-rule);
+
+  /* Minimal's colourful-headings setting must not reach the CV. */
+  --h1-color: var(--cv-ink-heading);
+  --h2-color: var(--cv-ink-heading);
+  --h3-color: var(--cv-ink-heading);
+  --h4-color: var(--cv-ink-heading);
+  --h5-color: var(--cv-ink-heading);
+  --h6-color: var(--cv-ink-heading);
+
+  /* Page geometry: wider than Minimal's 40rem prose measure. */
+  --file-line-width: 46rem;
+  --file-margins: 2.4rem;
+
+  background-color: var(--cv-paper);
+  color: var(--cv-ink);
   font-family: var(--cv-font-family);
   font-size: var(--cv-font-size-body);
-  color: var(--cv-text-color);
   line-height: var(--cv-line-height);
 }
 
-/* Paragraphs */
+/* Headings are centred only in the deliverable, never while editing. */
+:is(.cv .markdown-reading-view,
+    .cv .markdown-preview-view,
+    .markdown-preview-view.cv) :is(h1, h2) {
+  text-align: center;
+}
+
+/* Kill the reading-view heading collapse arrows and inline title, which do
+   not exist in the PDF and would otherwise shift the layout. */
+:is(.cv .markdown-reading-view,
+    .cv .markdown-preview-view,
+    .markdown-preview-view.cv) :is(.collapse-indicator, .inline-title) {
+  display: none;
+}
+
+/* =========================================================================
+   EDITING VIEW — dark, left-aligned, CV typography
+   ========================================================================= */
+.cv .markdown-source-view {
+  font-family: var(--cv-font-family);
+}
+
+/* A visible caret against the dark editing surface. */
+.cv .markdown-source-view {
+  --caret-color: var(--text-accent);
+}
+.cv .markdown-source-view .cm-cursor-primary {
+  border-left-color: var(--text-accent);
+  border-left-width: 2px;
+}
+
+/* =========================================================================
+   SHARED TYPOGRAPHY — applies in both views
+   ========================================================================= */
+.cv :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--cv-font-family);
+  font-weight: bold;
+  margin-top: var(--cv-heading-spacing-top);
+  margin-bottom: var(--cv-heading-spacing-bottom);
+  line-height: 1.2;
+}
+
+.cv h1 { font-size: var(--cv-font-size-h1); margin-top: 0; }
+.cv h2 { font-size: var(--cv-font-size-h2); text-transform: uppercase; letter-spacing: 0.04em; }
+.cv h3 { font-size: var(--cv-font-size-h3); }
+
+/* Section rule under each h2, the way the PDF renders it. */
+:is(.cv .markdown-reading-view,
+    .cv .markdown-preview-view,
+    .markdown-preview-view.cv) h2 {
+  border-bottom: 1px solid var(--cv-rule);
+  padding-bottom: 0.15em;
+}
+
 .cv p {
   margin: 0 0 var(--cv-paragraph-spacing) 0;
   text-align: justify;
 }
 
-/* =========================
-   HEADINGS
-   ========================= */
-.cv h1,
-.cv h2,
-.cv h3,
-.cv h4,
-.cv h5,
-.cv h6 {
-  font-family: var(--cv-font-family);
-  color: var(--cv-heading-color);
-  font-weight: bold;
-  margin-top: var(--cv-heading-spacing-top);
-  margin-bottom: var(--cv-heading-spacing-bottom);
-}
-
-/* Optional: slightly larger main sections */
-.cv h1,
-.cv h2 {
-  text-align: center;
-  font-size: var(--cv-font-size-heading);
-}
-
-/* =========================
-   LISTS (common in CVs)
-   ========================= */
-.cv ul,
-.cv ol {
-  text-align: center;
-  margin: 0 0 var(--cv-paragraph-spacing) 1.2em;
-  padding: 0;
+/* Lists read left-aligned. Centring list text was what broke the layout. */
+.cv :is(ul, ol) {
+  text-align: left;
+  margin: 0 0 var(--cv-paragraph-spacing) 0;
+  padding-left: 1.2em;
 }
 
 .cv li {
   margin-bottom: 0.2em;
 }
 
-/* =========================
-   STRONG / EMPHASIS
-   ========================= */
-.cv strong {
-  font-weight: bold;
+.cv strong { font-weight: bold; }
+
+.cv a {
+  color: var(--cv-link);
+  text-decoration: none;
 }
 
-/* =========================
-   LINKS (keep ATS-safe)
-   ========================= */
-.cv a {
-  color: #2a6f9e;
-  text-decoration: none;
+/* An `hr` in a CV is a spacer, not a line — but it must not collapse. */
+.cv hr {
+  border: none;
+  border-top: 0 solid transparent;
+  height: 12px;
+  margin: 4px 0;
+}
+
+/* =========================================================================
+   CONTACT BLOCK
+   The contact row is a plain Markdown blockquote holding a list — core
+   Markdown, and a construct a CV would never otherwise use, which is exactly
+   what makes it a safe styling hook. One blockquote per visual row.
+
+       > - Hawamdya - Giza - Egypt
+       > - [email](mailto:...)
+
+   Why not the HTML `<div>` it replaces: `display: inline-flex` made Chromium
+   emit the text layer in column order, so `pdftotext` on the export returned
+   location, phone, email — the phone jumped a row. An ATS reading that sees a
+   scrambled contact block. Inline-block items in a normal line box flow in DOM
+   order, so the extracted text matches what the page shows.
+
+   Deliberately no `::marker` or `content:` separator: CSS-generated glyphs land
+   in the PDF text layer too, and a stray bullet between the email and the phone
+   number is noise in a parsed contact field. Spacing does the separating.
+   ========================================================================= */
+/* Scoped to `.cv` alone rather than to a container class. Obsidian puts the
+   cssclass on a different element in the app than in the export renderer, and
+   keying off `.markdown-preview-view` matched only the export — which is why
+   the markers vanished in the PDF but survived in reading view. */
+.cv blockquote {
+  border: none;
+  border-left: none;
+  padding: 0;
+  margin: 0 0 0.15em 0;
+  font-style: normal;
+  color: inherit;
+  text-align: center;
+}
+
+.cv blockquote :is(ul, ol) {
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.cv blockquote li {
+  display: inline-block;
+  list-style: none !important;
+  list-style-type: none !important;
+  margin: 0 14px;
+}
+
+/* The bullet is not a `::marker`. Obsidian renders reading-view list bullets
+   as a real element — `<span class="list-bullet">` — which is why every
+   `list-style: none` above left it untouched, and why the export, whose
+   renderer omits that span, looked correct all along. Remove the element and
+   the CSS marker both, so neither view can draw one.
+
+   Scoped to `.cv blockquote`, so ordinary lists in the CV body keep their
+   bullets — only the contact row is affected. */
+.cv blockquote :is(.list-bullet, .list-number, .list-collapse-indicator) {
+  display: none !important;
+}
+
+.cv blockquote li::marker {
+  content: none !important;
+}
+
+.cv blockquote li::before {
+  content: none !important;
+}
+
+/* The app decorates external links with a trailing arrow glyph; the PDF
+   renderer does not. Drop the glyph only — `.external-link` is the anchor
+   itself, so hiding it would take the link with it. The arrow is a background
+   image plus the right padding that reserves room for it. */
+.cv blockquote a.external-link {
+  background-image: none;
+  padding-right: 0;
+}
+
+.cv blockquote a::after {
+  content: none;
+}
+
+/* =========================================================================
+   PROPERTIES PANEL
+   The metadata block inherits the dark theme's tokens, so on the white page
+   its pills and values render near-invisible (the `cv` class pill especially,
+   which was white on white). Give it explicit light-page colours, and drop
+   the affordances that only make sense while editing.
+   ========================================================================= */
+:is(.cv .markdown-reading-view,
+    .cv .markdown-preview-view,
+    .markdown-preview-view.cv) .metadata-container {
+  --metadata-label-text-color: #6b6b6b;
+  --metadata-input-text-color: var(--cv-ink);
+  --metadata-input-background-active: #f0f0f0;
+  --metadata-input-background-hover: #f0f0f0;
+  --metadata-divider-color: #dddddd;
+  --tag-color: var(--cv-link);
+  --tag-background: #eef3f7;
+  --pill-color: var(--cv-ink);
+  --pill-background: #ebebeb;
+  --pill-color-hover: var(--cv-ink);
+  --pill-background-hover: #e0e0e0;
+  --icon-color: #8a8a8a;
+
+  color: var(--cv-ink);
+  border-bottom: 1px solid var(--cv-rule);
+  margin-bottom: 1.2em;
+}
+
+/* Reading view still renders the "add property" affordance, which does not
+   belong on a finished document.
+
+   The pill remove buttons are deliberately NOT hidden. `display: none` on
+   `.multi-select-pill-remove-button` collapses the button out of the pill's
+   box while the label keeps its measured width, so the border ends up drawn
+   mid-text. They cost nothing here anyway — the whole properties block is
+   dropped from print below. */
+:is(.cv .markdown-reading-view,
+    .cv .markdown-preview-view,
+    .markdown-preview-view.cv)
+  :is(.metadata-add-button, .metadata-properties-heading .collapse-indicator) {
+  display: none;
+}
+
+/* The properties block is scaffolding, not part of the CV. Keep it out of the
+   exported PDF entirely, so what prints is the document itself. */
+@media print {
+  .cv .metadata-container,
+  .markdown-preview-view.cv .metadata-container {
+    display: none !important;
+  }
 }
